@@ -27,6 +27,8 @@ services:
         value: django.core.mail.backends.console.EmailBackend
       - key: WEB_CONCURRENCY
         value: "2"
+      - key: GEMINI_API_KEY
+        value: AIzaSyD0wG1E8QrG6wsFsMozW1VByJBYTdX5NUE
 
 databases:
   - name: insightedge-db
