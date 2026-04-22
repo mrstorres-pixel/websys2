@@ -5,7 +5,7 @@ services:
     plan: free
     region: singapore
     buildCommand: bash build.sh
-    startCommand: python manage.py migrate && python manage.py seed_users && gunicorn insightedge.wsgi:application --bind 0.0.0.0:$PORT
+    startCommand: gunicorn insightedge.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
