@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: insightedge-web
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: bash build.sh
+    startCommand: python manage.py migrate && python manage.py seed_users && gunicorn insightedge.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DATABASE_URL
+        fromDatabase:
+          name: insightedge-db
+          property: connectionString
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
+      - key: DJANGO_CSRF_TRUSTED_ORIGINS
+        value: https://*.onrender.com
+      - key: DJANGO_MFA_REQUIRE_EMAIL_OTP
+        value: "0"
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.console.EmailBackend
+      - key: WEB_CONCURRENCY
+        value: "2"
+
+databases:
+  - name: insightedge-db
+    plan: free
+    region: singapore
